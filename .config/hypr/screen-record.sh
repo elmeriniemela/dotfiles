@@ -12,5 +12,7 @@ file=~/Downloads/rec-$(date +%F_%H%M%S).mp4
 
 notify-send "Recording started"
 # Encode on the Intel GPU (VA-API) to keep CPU use low.
-wf-recorder -g "$region" -c h264_vaapi -d /dev/dri/renderD128 -f "$file"
+# Record computer audio from the monitor of the current default output.
+wf-recorder -g "$region" -c h264_vaapi -d /dev/dri/renderD128 \
+    --audio="$(pactl get-default-sink).monitor" -f "$file"
 notify-send "Recording stopped" "$file"
