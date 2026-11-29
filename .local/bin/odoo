@@ -72,7 +72,7 @@ ensure_odoo_config() {
 
 run_server() {
     if [[ -z "${1:-}" || "$1" == @(server|shell|neutralize|obfuscate|populate|-u|-i) || "$1" == --* ]]; then
-        if [ -n "${ODOO_DATABASE:-}" ]; then
+        if [[ -n "${ODOO_DATABASE:-}" && " $* " != *" -d"* && " $* " != *" --database"* ]]; then
             $ODOO_VENV/python $ODOO_VERSION_DIR/odoo/odoo-bin $* --conf $ODOO_CONFIG_FILE -d $ODOO_DATABASE --db-filter "^$ODOO_DATABASE$"
         else
             $ODOO_VENV/python $ODOO_VERSION_DIR/odoo/odoo-bin $* --conf $ODOO_CONFIG_FILE
