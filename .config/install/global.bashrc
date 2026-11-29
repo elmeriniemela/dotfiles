@@ -208,6 +208,10 @@ claude() {
     CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 _without_ssh_agent claude "$@"
 }
 
+claude-personal() {
+    CLAUDE_CONFIG_DIR=~/.claude-personal CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 _without_ssh_agent claude "$@"
+}
+
 agy() {
     _without_ssh_agent agy "$@"
 }
