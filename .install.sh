@@ -332,7 +332,8 @@ fi
 
 sudo install -D -o root -g root -m 644 "$HOME/.config/install/pacman.conf" /etc/pacman.conf
 
-sudo reflector --latest 5 --protocol https --age 12 --sort rate --save /etc/pacman.d/mirrorlist
+sudo install -D -o root -g root -m 644 "$HOME/.config/install/reflector.conf" /etc/xdg/reflector/reflector.conf
+sudo systemctl start reflector.service
 
 sudo pacman -Syy --noconfirm --needed "${laptop_packages[@]}"
 makepkg -D "$HOME/.local/share/pkgbuilds/archlinux-logout" --force --clean --syncdeps --install --noconfirm
