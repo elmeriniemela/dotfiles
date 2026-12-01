@@ -12,6 +12,7 @@
 * Keep business logic inlined instead of adding small helper functions with business code that is not needed elsewhere. It makes code less readable, as we have to keep jumping to definitions. And if the business code changes such that new parameter is needed, all function definitions need to change.
 * Never add `from . import tests` into the module root `__init__.py` file. Odoo handles loading tests without this, and the tests should not be loaded on normal server startup.
 * Do not create new database cursors in automated tests. If covering a line would require that, mark it with `# pragma: no cover` comment instead.
+* Never use `pg_dump` or `pg_restore`, not even to copy a database for testing. Ask the user instead.
 
 ### Odoo bash tools using the (odoo) helper:
 
