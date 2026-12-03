@@ -34,14 +34,28 @@ hl.bind("SUPER + I", hl.dsp.exec_cmd("signal-desktop"), { description = "Open Si
 hl.bind("SUPER + space", hl.dsp.exec_cmd("rofi -show drun"), { description = "Open app launcher" })
 
 -- Classes are compared lowercased since apps differ in how they capitalize them.
+-- With several matching windows, repeated presses cycle through them.
 local function focus_or_exec(class, command)
+    local windows = {}
     for _, window in ipairs(hl.get_windows()) do
         if window.class:lower() == class then
-            hl.dispatch(hl.dsp.focus({ window = window }))
-            return
+            table.insert(windows, window)
         end
     end
-    hl.exec_cmd(command)
+    if #windows == 0 then
+        hl.exec_cmd(command)
+        return
+    end
+
+    local active = hl.get_active_window()
+    local index = 1
+    for i, window in ipairs(windows) do
+        if active and window.address == active.address then
+            index = i % #windows + 1
+            break
+        end
+    end
+    hl.dispatch(hl.dsp.focus({ window = windows[index] }))
 end
 
 hl.bind("ALT + Return", function() focus_or_exec("alacritty", "alacritty") end, { description = "Focus or open terminal" })
