@@ -48,7 +48,7 @@ hl.bind("ALT + Return", function() focus_or_exec("alacritty", "alacritty") end, 
 hl.bind("ALT + Q", function() focus_or_exec("brave-browser", "brave") end, { description = "Focus or open browser" })
 hl.bind("ALT + C", function() focus_or_exec("codium", "codium") end, { description = "Focus or open VSCodium" })
 hl.bind("ALT + E", function() focus_or_exec("thunar", "thunar") end, { description = "Focus or open file manager" })
-hl.bind("ALT + M", function() focus_or_exec("thunderbird", "thunderbird") end, { description = "Focus or open Thunderbird" })
+hl.bind("ALT + M", function() focus_or_exec("org.mozilla.thunderbird", "thunderbird") end, { description = "Focus or open Thunderbird" })
 hl.bind("ALT + A", function() focus_or_exec("slack", "slack") end, { description = "Focus or open Slack" })
 hl.bind("ALT + I", function() focus_or_exec("signal", "signal-desktop") end, { description = "Focus or open Signal" })
 -- Cycle across regular workspaces; keep hidden scratchpad windows out of the list.
