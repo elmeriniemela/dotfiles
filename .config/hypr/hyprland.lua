@@ -11,6 +11,9 @@ hl.config({
     -- nodeadkeys: Electron apps on Wayland swallow dead-key shortcuts (e.g. Ctrl+Shift+´) in text fields.
     input = { kb_layout = "fi", kb_variant = "nodeadkeys", touchpad = { natural_scroll = true } },
     general = { gaps_in = 5, gaps_out = 10, border_size = 2, layout = "dwindle" },
+    -- Keep each split's direction from when the window opened; otherwise widening a
+    -- stacked pair past square flips it side by side, giving 3+ full-height columns.
+    dwindle = { preserve_split = true },
     decoration = { rounding = 8 },
     animations = { enabled = false },
     misc = { disable_hyprland_logo = true, force_default_wallpaper = 0 },
