@@ -6,7 +6,8 @@ function load_saved(   line, tabpos, key, value) {
         if (tabpos > 0) {
             key = substr(line, 1, tabpos - 1)
             value = substr(line, tabpos + 1)
-            saved_map[key] = value
+            # the saved keys are escaped, the msgids they are looked up with are not
+            saved_map[po_unescape(key)] = value
         }
     }
     close(saved)
