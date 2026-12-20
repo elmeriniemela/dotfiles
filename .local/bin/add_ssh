@@ -14,5 +14,5 @@ fi
 
 umask 077
 mkdir -p "$HOME/.ssh"
-ssh-keygen -t ed25519 -f "$private" -C "$1"
+ssh-keygen -t ecdsa -b 521 -f "$private" -C "$1"
 cat "$private.pub"
